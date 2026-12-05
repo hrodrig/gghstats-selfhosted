@@ -7,6 +7,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.71] - 2026-12-05
+
+### Changed
+
+- Default **gghstats** container image tag **`v1.7.3`** ([gghstats v1.7.3](https://github.com/hrodrig/gghstats/releases/tag/v1.7.3) — Chart.js reduced-motion / paint fix): Compose, Helm, `.env.example`.
+- **Helm chart:** bump **`appVersion`** to **1.7.3**, **`version:`** to **0.1.57**.
+- **README:** sync version badge to **0.1.71**.
+
 ## [0.1.70] - 2026-12-05
 
 ### Added
@@ -635,7 +643,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **`VERSION`** file and **Version** badge for this repository (distinct from **`GGHSTATS_VERSION`** / container image tag).
 - **`data/.keep`** with gitignore rules so runtime DB files under `data/` are not committed.
 
-[Unreleased]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.70...HEAD
+[Unreleased]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.71...HEAD
+[0.1.71]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.70...v0.1.71
 [0.1.70]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.69...v0.1.70
 [0.1.69]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.68...v0.1.69
 [0.1.68]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.67...v0.1.68
