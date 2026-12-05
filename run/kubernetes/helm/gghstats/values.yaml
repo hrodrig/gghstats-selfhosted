@@ -4,7 +4,7 @@ replicaCount: 1
 
 image:
   repository: ghcr.io/hrodrig/gghstats
-  tag: "v1.6.10"
+  tag: "v1.7.2"
   pullPolicy: IfNotPresent
 
 service:
@@ -27,8 +27,8 @@ env:
   apiOnly: ""
   # Comma-separated CORS Origins for authenticated JSON. Empty = app default (*). Prefer explicit origins with apiOnly.
   corsOrigins: ""
-  # CSP mode: empty = app default (report-only).
-  # Production: set "enforce" when headHTML is empty (enforce is ignored while headHTML is set).
+  # CSP mode: empty = app default (gghstats >= 1.7.2: enforce when headHTML empty).
+  # Set "report-only" to keep the old posture. Enforce is ignored while headHTML is set.
   csp: ""
   filter: "*"
   # Optional single-repo override (GGHSTATS_REPO). Empty = use filter discovery.
@@ -92,6 +92,15 @@ env:
   # Demo UI with sample data (gghstats >= 0.9.0). Set "true" for no GitHub token/sync.
   # empty = off. For production leave empty and set githubToken.
   demo: ""
+  # MCP Streamable HTTP at /mcp (gghstats >= 1.7.0; hardenings in >= 1.7.2).
+  # empty mcp = off. Behind Ingress (X-Forwarded-For) a token is required even for ro.
+  # rw always requires mcpToken. Clients send Authorization: Bearer <token>.
+  # See run/examples/mcp/README.md and values.mcp.example.yaml.
+  mcp: ""
+  mcpMode: ""
+  mcpToken: ""
+  mcpMaxDays: ""
+  mcpMaxRows: ""
   # Fleet upstream_stale (gghstats >= 1.6.3). Empty = app defaults (DAYS=3, BANNER=true).
   # Set days "0" to disable detect. Banner independent of alerting.*.
   upstreamStaleDays: ""
