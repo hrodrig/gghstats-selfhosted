@@ -344,6 +344,13 @@ gghstats can mount **Streamable HTTP MCP** at **`/mcp`** when **`GGHSTATS_MCP=tr
 
 **Behind Traefik / Ingress you must set `GGHSTATS_MCP_TOKEN`** (even for `GGHSTATS_MCP_MODE=ro`): proxies send `X-Forwarded-For` / `Forwarded`, and tokenless `/mcp` rejects those requests. `rw` always requires a token. Clients send `Authorization: Bearer <token>`.
 
+Generate a secret (do not reuse `GGHSTATS_API_TOKEN` or the GitHub PAT):
+
+```bash
+openssl rand -hex 32
+# printf 'GGHSTATS_MCP_TOKEN=%s\n' "$(openssl rand -hex 32)" >> "${GGHSTATS_HOST_DATA}/.env"
+```
+
 Copy-paste examples (Traefik `.env`, Helm overlay, Cursor headers, “keep MCP off public DNS”):
 
 → **[`run/examples/mcp/README.md`](run/examples/mcp/README.md)** · Helm sketch: [`run/kubernetes/helm/gghstats/values.mcp.example.yaml`](run/kubernetes/helm/gghstats/values.mcp.example.yaml) · template comments in [`run/common/.env.example`](run/common/.env.example).

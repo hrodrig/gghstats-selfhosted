@@ -18,6 +18,39 @@ This repo forwards the MCP env vars from **`${GGHSTATS_HOST_DATA}/.env`** (Compo
 
 `GGHSTATS_API_TOKEN` does **not** protect `/mcp`. Use **`GGHSTATS_MCP_TOKEN`**.
 
+## Generate `GGHSTATS_MCP_TOKEN`
+
+Use a long random secret (do **not** reuse `GGHSTATS_API_TOKEN` or your GitHub PAT). On the host:
+
+```bash
+# 64 hex chars (256 bits) — preferred
+openssl rand -hex 32
+
+# Alternatives if openssl is missing:
+# python3 -c 'import secrets; print(secrets.token_urlsafe(32))'
+# head -c 32 /dev/urandom | base64 | tr -d '=\n+/ ' | head -c 43
+```
+
+Write it into **`${GGHSTATS_HOST_DATA}/.env`** (or append in one step):
+
+```bash
+# Preview only (do not paste this output into chat logs / tickets):
+openssl rand -hex 32
+
+# Append a fresh token line (macOS/Linux). Review the file afterward.
+printf 'GGHSTATS_MCP_TOKEN=%s\n' "$(openssl rand -hex 32)" >> "${GGHSTATS_HOST_DATA}/.env"
+```
+
+Or edit by hand:
+
+```bash
+GGHSTATS_MCP=true
+GGHSTATS_MCP_MODE=ro
+GGHSTATS_MCP_TOKEN=   # paste the openssl output here
+```
+
+Clients send the **same** value as `Authorization: Bearer <token>`.
+
 ## Example A — Traefik HTTPS, read-only (typical VPS)
 
 In **`${GGHSTATS_HOST_DATA}/.env`**:
@@ -27,7 +60,8 @@ GGHSTATS_VERSION=v1.7.2
 
 GGHSTATS_MCP=true
 GGHSTATS_MCP_MODE=ro
-GGHSTATS_MCP_TOKEN=replace-with-long-random-secret
+# Generate: openssl rand -hex 32
+GGHSTATS_MCP_TOKEN=replace-with-openssl-rand-hex-32-output
 
 # So rate-limit / whitelist see the real client IP (adjust to your Docker/edge CIDR):
 GGHSTATS_TRUSTED_PROXIES=172.16.0.0/12
@@ -46,13 +80,13 @@ Smoke test:
 # Without token → should fail (401 / forbidden) when Traefik forwards client headers
 curl -sS -o /dev/null -w '%{http_code}\n' https://stats.example.com/mcp
 
-# With Bearer token
+# With Bearer token (same value as GGHSTATS_MCP_TOKEN in .env)
 curl -sS -o /dev/null -w '%{http_code}\n' \
-  -H "Authorization: Bearer replace-with-long-random-secret" \
+  -H "Authorization: Bearer $(grep '^GGHSTATS_MCP_TOKEN=' "${GGHSTATS_HOST_DATA}/.env" | cut -d= -f2-)" \
   https://stats.example.com/mcp
 ```
 
-Cursor / MCP client config sketch:
+Cursor / MCP client config sketch (paste the same secret after `Bearer `):
 
 ```json
 {
@@ -60,7 +94,7 @@ Cursor / MCP client config sketch:
     "gghstats": {
       "url": "https://stats.example.com/mcp",
       "headers": {
-        "Authorization": "Bearer replace-with-long-random-secret"
+        "Authorization": "Bearer replace-with-openssl-rand-hex-32-output"
       }
     }
   }
@@ -74,7 +108,8 @@ Same as A, but:
 ```bash
 GGHSTATS_MCP=true
 GGHSTATS_MCP_MODE=rw
-GGHSTATS_MCP_TOKEN=replace-with-long-random-secret
+# Separate long secret from API_TOKEN — openssl rand -hex 32
+GGHSTATS_MCP_TOKEN=replace-with-openssl-rand-hex-32-output
 ```
 
 Only enable `rw` when an agent must call `add_tracked_repo` / featured mutations. Prefer a **separate** long token from `GGHSTATS_API_TOKEN`.

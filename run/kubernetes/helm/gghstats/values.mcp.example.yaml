@@ -7,6 +7,7 @@
 # Do not commit real tokens. Prefer sealing mcpToken via your secret manager
 # (or replace env.mcpToken with a Secret + extraEnv if you extend the chart).
 #
+# Generate: openssl rand -hex 32
 # Behind Ingress, clients must send: Authorization: Bearer <token>
 # See ../../examples/mcp/README.md
 
@@ -17,6 +18,7 @@ env:
   mcp: "true"
   mcpMode: "ro"
   # REQUIRED when Ingress / Traefik sets X-Forwarded-For (tokenless /mcp is rejected).
-  mcpToken: "replace-with-long-random-secret"
+  # Paste output of: openssl rand -hex 32
+  mcpToken: "replace-with-openssl-rand-hex-32-output"
   # Optional: mcpMode: "rw"  # always requires mcpToken; mutates tracked/featured repos
   trustedProxies: "10.0.0.0/8"  # adjust to your ingress controller CIDR(s)
