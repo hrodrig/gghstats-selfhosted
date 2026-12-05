@@ -1,0 +1,22 @@
+# Example values overlay: enable protected MCP on /mcp (gghstats >= 1.7.2).
+#
+#   helm upgrade --install gghstats ./run/kubernetes/helm/gghstats \
+#     -f run/kubernetes/helm/gghstats/values.yaml \
+#     -f run/kubernetes/helm/gghstats/values.mcp.example.yaml
+#
+# Do not commit real tokens. Prefer sealing mcpToken via your secret manager
+# (or replace env.mcpToken with a Secret + extraEnv if you extend the chart).
+#
+# Behind Ingress, clients must send: Authorization: Bearer <token>
+# See ../../examples/mcp/README.md
+
+image:
+  tag: "v1.7.2"
+
+env:
+  mcp: "true"
+  mcpMode: "ro"
+  # REQUIRED when Ingress / Traefik sets X-Forwarded-For (tokenless /mcp is rejected).
+  mcpToken: "replace-with-long-random-secret"
+  # Optional: mcpMode: "rw"  # always requires mcpToken; mutates tracked/featured repos
+  trustedProxies: "10.0.0.0/8"  # adjust to your ingress controller CIDR(s)

@@ -41,6 +41,8 @@ Legacy: plain `env.apiToken` in values still works if `apiToken.*` is unset.
 
 Set `env.apiOnly: "true"` and a shared `apiToken` Secret. Example: [`values.api-only.example.yaml`](values.api-only.example.yaml). Pair with **[gghstats-xui-selfhosted](https://github.com/hrodrig/gghstats-xui-selfhosted)** (`gghstats.enabled: false` + `xui.env.apiBase` → this chart’s ClusterIP Service).
 
+**MCP (`/mcp`):** leave `env.mcp` empty (off) unless needed. Behind Ingress set `env.mcpToken` even for `ro`. Overlay: [`values.mcp.example.yaml`](values.mcp.example.yaml). Operator guide: [`../../examples/mcp/README.md`](../../examples/mcp/README.md).
+
 Leave **`githubToken.value`** empty so the chart does not render the token into release manifests. If **`githubToken.existingSecret`** is set, it overrides the Secret name the Deployment mounts (see **`templates/deployment.yaml`**).
 
 ### Opt-in alerts

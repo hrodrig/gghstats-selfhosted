@@ -79,7 +79,7 @@ services:
     logging: *default-logging
 
   gghstats:
-    image: ghcr.io/hrodrig/gghstats:${GGHSTATS_VERSION:-v1.6.10}
+    image: ghcr.io/hrodrig/gghstats:${GGHSTATS_VERSION:-v1.7.2}
     restart: always
     user: "${GGS_UID:?set GGS_UID in .env to id -u}:${GGS_GID:?set GGS_GID in .env to id -g}"
     security_opt:
@@ -143,6 +143,13 @@ services:
       GGHSTATS_SMTP_PASSWORD: ${GGHSTATS_SMTP_PASSWORD:-}
       GGHSTATS_SMTP_FROM: ${GGHSTATS_SMTP_FROM:-}
       GGHSTATS_SMTP_TO: ${GGHSTATS_SMTP_TO:-}
+      # MCP Streamable HTTP at /mcp (gghstats >= 1.7.x). Off unless GGHSTATS_MCP=true.
+      # Traefik sets X-Forwarded-For → tokenless /mcp is rejected; set GGHSTATS_MCP_TOKEN.
+      GGHSTATS_MCP: ${GGHSTATS_MCP:-}
+      GGHSTATS_MCP_MODE: ${GGHSTATS_MCP_MODE:-}
+      GGHSTATS_MCP_TOKEN: ${GGHSTATS_MCP_TOKEN:-}
+      GGHSTATS_MCP_MAX_DAYS: ${GGHSTATS_MCP_MAX_DAYS:-}
+      GGHSTATS_MCP_MAX_ROWS: ${GGHSTATS_MCP_MAX_ROWS:-}
     volumes:
       - ${GGHSTATS_HOST_DATA:-../../../data}:/data
     networks:
