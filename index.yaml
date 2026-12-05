@@ -2,6 +2,17 @@ apiVersion: v1
 entries:
   gghstats:
   - apiVersion: v2
+    appVersion: 1.7.2
+    created: "2026-12-05T22:28:47.462673866Z"
+    description: Self-hosted GitHub repository traffic dashboard and CLI
+    digest: 276dc6fd026c1133f836e5c414a2bbfc1b8e3509ead47516f9530fa8ad9a256e
+    icon: https://raw.githubusercontent.com/hrodrig/gghstats-selfhosted/main/assets/gghstats-selfhosted-icon.png
+    name: gghstats
+    type: application
+    urls:
+    - https://github.com/hrodrig/gghstats-selfhosted/releases/download/gghstats-0.1.56/gghstats-0.1.56.tgz
+    version: 0.1.56
+  - apiVersion: v2
     appVersion: 1.6.10
     created: "2026-11-23T00:15:11.801623667Z"
     description: Self-hosted GitHub repository traffic dashboard and CLI
@@ -592,4 +603,4 @@ entries:
     urls:
     - https://github.com/hrodrig/gghstats-selfhosted/releases/download/gghstats-0.1.2/gghstats-0.1.2.tgz
     version: 0.1.2
-generated: "2026-11-23T00:15:11.801739922Z"
+generated: "2026-12-05T22:28:47.462869772Z"
