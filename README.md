@@ -1,6 +1,6 @@
 # gghstats-selfhosted
 
-[![Version](https://img.shields.io/badge/version-0.1.69-blue)](https://github.com/hrodrig/gghstats-selfhosted/releases)
+[![Version](https://img.shields.io/badge/version-0.1.70-blue)](https://github.com/hrodrig/gghstats-selfhosted/releases)
 [![Release](https://img.shields.io/github/v/release/hrodrig/gghstats-selfhosted?label=release)](https://github.com/hrodrig/gghstats-selfhosted/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![App image on GHCR](https://img.shields.io/badge/image-ghcr.io%2Fhrodrig%2Fgghstats-2496ED?logo=github)](https://github.com/hrodrig/gghstats/pkgs/container/gghstats)
@@ -31,6 +31,7 @@ Deployment manifests for **[gghstats](https://github.com/hrodrig/gghstats)** —
 - [Authelia SSO (advanced)](#authelia-sso-advanced-optional)
 - [Kubernetes Helm](#kubernetes-helm)
 - [Recommended VPS baseline (optional)](#recommended-vps-baseline-optional)
+- [MCP (`/mcp`) — keep it off or token-protect it](#mcp-mcp--keep-it-off-or-token-protect-it)
 - [Opt-in alerts](#opt-in-alerts)
 - [Fleet upstream_stale (gghstats ≥ 1.6.3)](#fleet-upstream_stale-gghstats--163)
 - [Persistent data and secrets](#persistent-data-and-secrets)
@@ -337,6 +338,25 @@ Typical order: **(1)** VPS baseline → **(2)** pick any [install path](#pick-a-
 
 ---
 
+## MCP (`/mcp`) — keep it off or token-protect it
+
+gghstats can mount **Streamable HTTP MCP** at **`/mcp`** when **`GGHSTATS_MCP=true`** (app **≥ 1.7.2** recommended). Compose and Helm forward the MCP env vars; they stay **off** unless you set them.
+
+**Behind Traefik / Ingress you must set `GGHSTATS_MCP_TOKEN`** (even for `GGHSTATS_MCP_MODE=ro`): proxies send `X-Forwarded-For` / `Forwarded`, and tokenless `/mcp` rejects those requests. `rw` always requires a token. Clients send `Authorization: Bearer <token>`.
+
+Generate a secret (do not reuse `GGHSTATS_API_TOKEN` or the GitHub PAT):
+
+```bash
+openssl rand -hex 32
+# printf 'GGHSTATS_MCP_TOKEN=%s\n' "$(openssl rand -hex 32)" >> "${GGHSTATS_HOST_DATA}/.env"
+```
+
+Copy-paste examples (Traefik `.env`, Helm overlay, Cursor headers, “keep MCP off public DNS”):
+
+→ **[`run/examples/mcp/README.md`](run/examples/mcp/README.md)** · Helm sketch: [`run/kubernetes/helm/gghstats/values.mcp.example.yaml`](run/kubernetes/helm/gghstats/values.mcp.example.yaml) · template comments in [`run/common/.env.example`](run/common/.env.example).
+
+`GGHSTATS_API_TOKEN` does **not** protect `/mcp`.
+
 ## Opt-in alerts
 
 **gghstats v0.10.0+** sends traffic/ops alerts to Slack, generic webhooks (Discord, Teams, n8n), or Loki; **v0.10.1+** adds SMTP email. Alerts remain off unless `GGHSTATS_ALERTS_ENABLED=true`.
@@ -493,7 +513,7 @@ After install, common options are **`kubectl cp`** a file into the running pod�
 
 **Compose / Traefik or minimal (steps)**
 
-1. Pin the image: set **`GGHSTATS_VERSION=v1.6.10`** in **`${GGHSTATS_HOST_DATA}/.env`** (see [`run/common/.env.example`](run/common/.env.example)).
+1. Pin the image: set **`GGHSTATS_VERSION=v1.7.2`** in **`${GGHSTATS_HOST_DATA}/.env`** (see [`run/common/.env.example`](run/common/.env.example)).
 2. Copy a starter from **[`gghstats` `contrib/themes/`](https://github.com/hrodrig/gghstats/tree/main/contrib/themes)** (or write your own) into the **host directory** that is bind-mounted to **`/data`** (same as [Persistent data and secrets](#persistent-data-and-secrets)), e.g. **`${GGHSTATS_HOST_DATA}/custom-theme.css`**.
 3. Set **`GGHSTATS_CUSTOM_CSS=/data/custom-theme.css`** in that **`.env`**.
 4. Recreate the app container so env and mounts apply: **`docker compose … up -d`** (not **`restart`** alone if you also changed **`GGHSTATS_VERSION`** — see [Versioning](#versioning)).

@@ -10,6 +10,7 @@ Real-world scenarios combining **gghstats** with external services, using the ap
 | Example | What it shows |
 |---------|---------------|
 | [`kiko-analytics/`](kiko-analytics/) | Integrate [Kiko](https://kiko.hermesrodriguez.com) (or any analytics script) via `headHTML`, proxy the collection endpoint via `reverseProxyRules`. Covers both **Docker Compose** and **Helm**. |
+| [`mcp/`](mcp/) | Enable and **protect** Streamable HTTP MCP at `/mcp` (token behind Traefik/Ingress, `ro` vs `rw`, Helm overlay, Cursor headers). Requires gghstats **≥ 1.7.2**. |
 
 ## How to use
 

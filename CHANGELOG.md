@@ -7,6 +7,19 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.70] - 2026-12-05
+
+### Added
+
+- **MCP operator cookbook:** [`run/examples/mcp/README.md`](run/examples/mcp/README.md) — Traefik/Ingress token rules, `openssl rand -hex 32` generation, Helm overlay [`values.mcp.example.yaml`](run/kubernetes/helm/gghstats/values.mcp.example.yaml); root README + `.env.example` pointers (#57).
+- **Compose env parity with Helm:** forward `GGHSTATS_API_ONLY`, `CORS_ORIGINS`, `GITHUB_API_BASE_URL`, `REPO`, `COMPACT_NUMBERS`, `BADGE_CACHE_SECONDS` (and MCP keys) in minimal/traefik.
+
+### Changed
+
+- Default **gghstats** container image tag **`v1.7.2`** ([gghstats v1.7.2](https://github.com/hrodrig/gghstats/releases/tag/v1.7.2)): Compose, Helm, `.env.example`.
+- **Helm chart:** bump **`appVersion`** to **1.7.2**, **`version:`** to **0.1.56** (MCP env wiring in deployment).
+- **README:** sync version badge to **0.1.70**.
+
 ## [0.1.69] - 2026-11-22
 
 ### Security
@@ -622,7 +635,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **`VERSION`** file and **Version** badge for this repository (distinct from **`GGHSTATS_VERSION`** / container image tag).
 - **`data/.keep`** with gitignore rules so runtime DB files under `data/` are not committed.
 
-[Unreleased]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.69...HEAD
+[Unreleased]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.70...HEAD
+[0.1.70]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.69...v0.1.70
 [0.1.69]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.68...v0.1.69
 [0.1.68]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.67...v0.1.68
 [0.1.67]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.66...v0.1.67

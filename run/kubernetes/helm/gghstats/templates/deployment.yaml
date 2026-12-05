@@ -189,6 +189,26 @@ spec:
             - name: GGHSTATS_DEMO
               value: {{ .Values.env.demo | quote }}
             {{- end }}
+            {{- if .Values.env.mcp }}
+            - name: GGHSTATS_MCP
+              value: {{ .Values.env.mcp | quote }}
+            {{- end }}
+            {{- if .Values.env.mcpMode }}
+            - name: GGHSTATS_MCP_MODE
+              value: {{ .Values.env.mcpMode | quote }}
+            {{- end }}
+            {{- if .Values.env.mcpToken }}
+            - name: GGHSTATS_MCP_TOKEN
+              value: {{ .Values.env.mcpToken | quote }}
+            {{- end }}
+            {{- if .Values.env.mcpMaxDays }}
+            - name: GGHSTATS_MCP_MAX_DAYS
+              value: {{ .Values.env.mcpMaxDays | quote }}
+            {{- end }}
+            {{- if .Values.env.mcpMaxRows }}
+            - name: GGHSTATS_MCP_MAX_ROWS
+              value: {{ .Values.env.mcpMaxRows | quote }}
+            {{- end }}
             {{- if .Values.env.upstreamStaleDays }}
             - name: GGHSTATS_UPSTREAM_STALE_DAYS
               value: {{ .Values.env.upstreamStaleDays | quote }}
