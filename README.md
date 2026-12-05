@@ -1,6 +1,6 @@
 # gghstats-selfhosted
 
-[![Version](https://img.shields.io/badge/version-0.1.70-blue)](https://github.com/hrodrig/gghstats-selfhosted/releases)
+[![Version](https://img.shields.io/badge/version-0.1.71-blue)](https://github.com/hrodrig/gghstats-selfhosted/releases)
 [![Release](https://img.shields.io/github/v/release/hrodrig/gghstats-selfhosted?label=release)](https://github.com/hrodrig/gghstats-selfhosted/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![App image on GHCR](https://img.shields.io/badge/image-ghcr.io%2Fhrodrig%2Fgghstats-2496ED?logo=github)](https://github.com/hrodrig/gghstats/pkgs/container/gghstats)
@@ -340,7 +340,7 @@ Typical order: **(1)** VPS baseline → **(2)** pick any [install path](#pick-a-
 
 ## MCP (`/mcp`) — keep it off or token-protect it
 
-gghstats can mount **Streamable HTTP MCP** at **`/mcp`** when **`GGHSTATS_MCP=true`** (app **≥ 1.7.2** recommended). Compose and Helm forward the MCP env vars; they stay **off** unless you set them.
+gghstats can mount **Streamable HTTP MCP** at **`/mcp`** when **`GGHSTATS_MCP=true`** (app **≥ 1.7.3** recommended). Compose and Helm forward the MCP env vars; they stay **off** unless you set them.
 
 **Behind Traefik / Ingress you must set `GGHSTATS_MCP_TOKEN`** (even for `GGHSTATS_MCP_MODE=ro`): proxies send `X-Forwarded-For` / `Forwarded`, and tokenless `/mcp` rejects those requests. `rw` always requires a token. Clients send `Authorization: Bearer <token>`.
 
@@ -513,7 +513,7 @@ After install, common options are **`kubectl cp`** a file into the running pod�
 
 **Compose / Traefik or minimal (steps)**
 
-1. Pin the image: set **`GGHSTATS_VERSION=v1.7.2`** in **`${GGHSTATS_HOST_DATA}/.env`** (see [`run/common/.env.example`](run/common/.env.example)).
+1. Pin the image: set **`GGHSTATS_VERSION=v1.7.3`** in **`${GGHSTATS_HOST_DATA}/.env`** (see [`run/common/.env.example`](run/common/.env.example)).
 2. Copy a starter from **[`gghstats` `contrib/themes/`](https://github.com/hrodrig/gghstats/tree/main/contrib/themes)** (or write your own) into the **host directory** that is bind-mounted to **`/data`** (same as [Persistent data and secrets](#persistent-data-and-secrets)), e.g. **`${GGHSTATS_HOST_DATA}/custom-theme.css`**.
 3. Set **`GGHSTATS_CUSTOM_CSS=/data/custom-theme.css`** in that **`.env`**.
 4. Recreate the app container so env and mounts apply: **`docker compose … up -d`** (not **`restart`** alone if you also changed **`GGHSTATS_VERSION`** — see [Versioning](#versioning)).
