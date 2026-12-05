@@ -56,7 +56,7 @@ Clients send the **same** value as `Authorization: Bearer <token>`.
 In **`${GGHSTATS_HOST_DATA}/.env`**:
 
 ```bash
-GGHSTATS_VERSION=v1.7.2
+GGHSTATS_VERSION=v1.7.3
 
 GGHSTATS_MCP=true
 GGHSTATS_MCP_MODE=ro
@@ -146,7 +146,7 @@ GGHSTATS_MCP_MAX_ROWS=2000
 
 ## Checklist after enabling MCP
 
-1. Image **`GGHSTATS_VERSION=v1.7.2`** (or newer) pulled and container **recreated**.
+1. Image **`GGHSTATS_VERSION=v1.7.3`** (or newer) pulled and container **recreated**.
 2. `GGHSTATS_MCP_TOKEN` set whenever Traefik/Ingress is in front.
 3. Client uses **`Authorization: Bearer …`**.
 4. Prefer **`MODE=ro`**; treat `rw` as privileged.
