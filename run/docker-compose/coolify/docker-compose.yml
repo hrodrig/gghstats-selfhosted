@@ -1,0 +1,107 @@
+# Coolify-oriented stack: single GHCR service. Coolify owns reverse proxy, TLS, and domains.
+# Do NOT use run/docker-compose/traefik/ here (double proxy).
+#
+# Coolify Git Compose resource:
+#   Base Directory:          /run/docker-compose/coolify
+#   Docker Compose Location: /docker-compose.yml
+#
+# Differences from run/docker-compose/minimal/:
+#   - named volume for SQLite (no GGHSTATS_HOST_DATA bind)
+#   - no container_name (Coolify / Compose project names the container)
+#   - no host ports: (Coolify proxy routes to container port 8080)
+#
+# Set secrets in the Coolify Environment Variables UI (at least GGHSTATS_GITHUB_TOKEN).
+# Pin GGHSTATS_VERSION to a published ghcr.io/hrodrig/gghstats tag.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  gghstats:
+    image: ghcr.io/hrodrig/gghstats:${GGHSTATS_VERSION:-v1.7.3}
+    restart: unless-stopped
+    environment:
+      # Coolify: generates a domain routed to container port 8080 (service name → GGHSTATS).
+      # You can also assign a custom domain in the Coolify UI; keep the _8080 suffix for routing.
+      - SERVICE_URL_GGHSTATS_8080=
+      # Coolify fills SERVICE_URL_*; override GGHSTATS_PUBLIC_URL in the UI if you set a custom domain.
+      - GGHSTATS_PUBLIC_URL=${GGHSTATS_PUBLIC_URL:-}
+      # CVE-2026-98432: kernel patch is primary; GODEBUG + gghstats >= v1.6.9 are defense in depth.
+      - GODEBUG=${GODEBUG:-multipathtcp=0}
+      - GGHSTATS_GITHUB_TOKEN=${GGHSTATS_GITHUB_TOKEN:-}
+      - GGHSTATS_DEMO=${GGHSTATS_DEMO:-}
+      - GGHSTATS_HOST=0.0.0.0
+      - GGHSTATS_PORT=8080
+      - GGHSTATS_DB=/data/gghstats.db
+      - GGHSTATS_API_ONLY=${GGHSTATS_API_ONLY:-}
+      - GGHSTATS_CORS_ORIGINS=${GGHSTATS_CORS_ORIGINS:-}
+      - GGHSTATS_GITHUB_API_BASE_URL=${GGHSTATS_GITHUB_API_BASE_URL:-}
+      - GGHSTATS_REPO=${GGHSTATS_REPO:-}
+      - GGHSTATS_FILTER=${GGHSTATS_FILTER:-*}
+      - GGHSTATS_SYNC_INTERVAL=${GGHSTATS_SYNC_INTERVAL:-1h}
+      - GGHSTATS_INCLUDE_PRIVATE=${GGHSTATS_INCLUDE_PRIVATE:-false}
+      - GGHSTATS_REPORT_PRIVATE=${GGHSTATS_REPORT_PRIVATE:-false}
+      - GGHSTATS_API_TOKEN=${GGHSTATS_API_TOKEN:-}
+      - GGHSTATS_LOG_LEVEL=${GGHSTATS_LOG_LEVEL:-info}
+      - GGHSTATS_CUSTOM_CSS=${GGHSTATS_CUSTOM_CSS:-}
+      - GGHSTATS_COMPACT_NUMBERS=${GGHSTATS_COMPACT_NUMBERS:-}
+      - GGHSTATS_METRICS=${GGHSTATS_METRICS:-}
+      - GGHSTATS_METRICS_PER_REPO=${GGHSTATS_METRICS_PER_REPO:-false}
+      - GGHSTATS_RATE_LIMIT_ENABLED=${GGHSTATS_RATE_LIMIT_ENABLED:-}
+      - GGHSTATS_RATE_LIMIT_REQUESTS=${GGHSTATS_RATE_LIMIT_REQUESTS:-}
+      - GGHSTATS_RATE_LIMIT_PERIOD=${GGHSTATS_RATE_LIMIT_PERIOD:-}
+      - GGHSTATS_RATE_LIMIT_BURST=${GGHSTATS_RATE_LIMIT_BURST:-}
+      # Behind Coolify's proxy, trust the Docker/private range so rate limit / whitelist see real clients.
+      - GGHSTATS_TRUSTED_PROXIES=${GGHSTATS_TRUSTED_PROXIES:-172.16.0.0/12}
+      - GGHSTATS_WHITELIST=${GGHSTATS_WHITELIST:-}
+      - GGHSTATS_WHITELIST_PATHS=${GGHSTATS_WHITELIST_PATHS:-}
+      - GGHSTATS_SYNC_ON_STARTUP=${GGHSTATS_SYNC_ON_STARTUP:-true}
+      - GGHSTATS_DEFAULT_LOCALE=${GGHSTATS_DEFAULT_LOCALE:-en}
+      - GGHSTATS_ENABLED_LOCALES=${GGHSTATS_ENABLED_LOCALES:-en,es,de,fr,pt-br}
+      - GGHSTATS_BADGE_PUBLIC=${GGHSTATS_BADGE_PUBLIC:-}
+      - GGHSTATS_BADGE_CACHE_SECONDS=${GGHSTATS_BADGE_CACHE_SECONDS:-}
+      - GGHSTATS_CSP=${GGHSTATS_CSP:-}
+      - GGHSTATS_HEAD_HTML=${GGHSTATS_HEAD_HTML:-}
+      - GGHSTATS_REVERSE_PROXY_RULES=${GGHSTATS_REVERSE_PROXY_RULES:-}
+      - GGHSTATS_SYNC_WORKERS=${GGHSTATS_SYNC_WORKERS:-4}
+      - GGHSTATS_ENABLE_COLLECTOR=${GGHSTATS_ENABLE_COLLECTOR:-}
+      - GGHSTATS_ENABLE_UPDATE_CHECK=${GGHSTATS_ENABLE_UPDATE_CHECK:-}
+      - GGHSTATS_UPSTREAM_STALE_DAYS=${GGHSTATS_UPSTREAM_STALE_DAYS:-}
+      - GGHSTATS_UPSTREAM_STALE_BANNER=${GGHSTATS_UPSTREAM_STALE_BANNER:-}
+      - GGHSTATS_DEMO_UPSTREAM_STALE=${GGHSTATS_DEMO_UPSTREAM_STALE:-}
+      - GGHSTATS_UPSTREAM_STALE_FORCE=${GGHSTATS_UPSTREAM_STALE_FORCE:-}
+      - GGHSTATS_ALERTS_ENABLED=${GGHSTATS_ALERTS_ENABLED:-false}
+      - GGHSTATS_ALERT_SINKS=${GGHSTATS_ALERT_SINKS:-}
+      - GGHSTATS_ALERT_RULES=${GGHSTATS_ALERT_RULES:-}
+      - GGHSTATS_SLACK_WEBHOOK_URL=${GGHSTATS_SLACK_WEBHOOK_URL:-}
+      - GGHSTATS_DISCORD_WEBHOOK_URL=${GGHSTATS_DISCORD_WEBHOOK_URL:-}
+      - GGHSTATS_TEAMS_WEBHOOK_URL=${GGHSTATS_TEAMS_WEBHOOK_URL:-}
+      - GGHSTATS_WEBHOOK_URL=${GGHSTATS_WEBHOOK_URL:-}
+      - GGHSTATS_WEBHOOK_TOKEN=${GGHSTATS_WEBHOOK_TOKEN:-}
+      - GGHSTATS_N8N_WEBHOOK_URL=${GGHSTATS_N8N_WEBHOOK_URL:-}
+      - GGHSTATS_N8N_TOKEN=${GGHSTATS_N8N_TOKEN:-}
+      - GGHSTATS_LOKI_URL=${GGHSTATS_LOKI_URL:-}
+      - GGHSTATS_LOKI_TENANT=${GGHSTATS_LOKI_TENANT:-}
+      - GGHSTATS_SMTP_HOST=${GGHSTATS_SMTP_HOST:-}
+      - GGHSTATS_SMTP_PORT=${GGHSTATS_SMTP_PORT:-587}
+      - GGHSTATS_SMTP_USER=${GGHSTATS_SMTP_USER:-}
+      - GGHSTATS_SMTP_PASSWORD=${GGHSTATS_SMTP_PASSWORD:-}
+      - GGHSTATS_SMTP_FROM=${GGHSTATS_SMTP_FROM:-}
+      - GGHSTATS_SMTP_TO=${GGHSTATS_SMTP_TO:-}
+      - GGHSTATS_MCP=${GGHSTATS_MCP:-}
+      - GGHSTATS_MCP_MODE=${GGHSTATS_MCP_MODE:-}
+      - GGHSTATS_MCP_TOKEN=${GGHSTATS_MCP_TOKEN:-}
+      - GGHSTATS_MCP_MAX_DAYS=${GGHSTATS_MCP_MAX_DAYS:-}
+      - GGHSTATS_MCP_MAX_ROWS=${GGHSTATS_MCP_MAX_ROWS:-}
+    # No host ports — Coolify's proxy reaches the container on 8080.
+    expose:
+      - "8080"
+    volumes:
+      - gghstats-data:/data
+    logging: *default-logging
+
+volumes:
+  gghstats-data:

@@ -7,6 +7,10 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- **Coolify Compose path:** [`run/docker-compose/coolify/`](run/docker-compose/coolify/) — GHCR single service with named volume for SQLite, no `container_name`, no host `ports:` (Coolify proxy → 8080). Root README + `run/README.md` “Pick a path” entry. Does not change `minimal` / Traefik.
+
 ## [0.1.71] - 2026-12-05
 
 ### Changed
