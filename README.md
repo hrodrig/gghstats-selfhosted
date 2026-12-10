@@ -26,6 +26,7 @@ Deployment manifests for **[gghstats](https://github.com/hrodrig/gghstats)** —
 - [Standalone binary](#standalone-binary)
 - [Docker single container](#docker-single-container)
 - [Docker Compose minimal](#docker-compose-minimal)
+- [Easypanel](#easypanel)
 - [Docker Compose Traefik HTTPS](#docker-compose-traefik-https)
 - [Observability optional](#observability-optional)
 - [Authelia SSO (advanced)](#authelia-sso-advanced-optional)
@@ -54,6 +55,7 @@ Deployment manifests for **[gghstats](https://github.com/hrodrig/gghstats)** —
 | **Linux `.deb` / `.rpm` + systemd** | [run/standalone/linux/README.md](run/standalone/linux/README.md) |
 | **Single container** (`docker run`) | [Docker single container](#docker-single-container) |
 | **Compose, one service** (quick VPS) | [Docker Compose minimal](#docker-compose-minimal) |
+| **Easypanel** (PaaS; Easypanel owns TLS/domain) | [Easypanel](#easypanel) |
 | **HTTPS + domain** (Traefik + Let’s Encrypt) | [Docker Compose Traefik HTTPS](#docker-compose-traefik-https) |
 | **Prometheus / Grafana / Loki** (after Traefik) | [Observability optional](#observability-optional) |
 | **Authelia SSO + 2FA** (advanced, after Traefik) | [Authelia SSO](#authelia-sso-advanced-optional) |
@@ -147,6 +149,22 @@ docker compose --env-file "${GGHSTATS_HOST_DATA}/.env" -f run/docker-compose/min
 ```
 
 **More:** [run/docker-compose/minimal/README.md](run/docker-compose/minimal/README.md)
+
+**[↑ Contents](#table-of-contents)**
+
+---
+
+## Easypanel
+
+**Goal:** run gghstats on [Easypanel](https://easypanel.io) without Traefik from this repo — Easypanel already provides the reverse proxy, TLS, and domain.
+
+**App (simplest):** New Service → **App** → Source **Docker Image** `ghcr.io/hrodrig/gghstats:<tag>`. Add a volume at **`/data`**, set **`GGHSTATS_GITHUB_TOKEN`**, and point a domain at container port **8080**.
+
+**Compose:** New Service → **Compose** → Git this repository. **Build Path:** `/run/docker-compose/easypanel` · **Docker Compose File:** `docker-compose.yml`. Domain → internal service **`gghstats`**, port **8080**. SQLite persists on the named volume `gghstats-data` → `/data`.
+
+**Do not** deploy [`run/docker-compose/traefik/`](run/docker-compose/traefik/) or [`run/docker-compose/minimal/`](run/docker-compose/minimal/) on Easypanel.
+
+**More:** [run/docker-compose/easypanel/README.md](run/docker-compose/easypanel/README.md).
 
 **[↑ Contents](#table-of-contents)**
 
@@ -539,6 +557,7 @@ run/
 ├── docker/                      # docker run
 ├── docker-compose/
 │   ├── minimal/
+│   ├── easypanel/               # Easypanel / PaaS (named volume; no Traefik)
 │   ├── traefik/
 │   └── observability/
 └── kubernetes/

@@ -26,6 +26,7 @@ Stacks: **`minimal`**, **`traefik`**, **`observability`**, **`prod`** (Traefik s
 | [`standalone/`](standalone/) | **Linux/macOS/Windows binary** — [Linux: systemd, `.deb`/`.rpm`, `/etc/gghstats`](standalone/linux/README.md). |
 | [`docker/`](docker/) | **`docker run`** with the GHCR image — minimal, no Compose file. |
 | [`docker-compose/minimal/`](docker-compose/minimal/) | **One Compose service** — quick test or small VPS. |
+| [`docker-compose/easypanel/`](docker-compose/easypanel/) | **Easypanel / PaaS** — named volume, no host ports; Easypanel owns TLS/domain (**do not** use Traefik or `minimal` here). |
 | [`docker-compose/traefik/`](docker-compose/traefik/) | **Traefik + TLS** — production-style HTTPS on your domain. |
 | [`docker-compose/observability/`](docker-compose/observability/) | **Optional** Prometheus, Grafana, Loki (after Traefik). Copy **[`observability.env.example`](docker-compose/observability/observability.env.example)** to **`${GGHSTATS_HOST_DATA}/.env.observability`** (same **`GGHSTATS_HOST_DATA`** as the main **`.env`**), then `docker compose --env-file "${GGHSTATS_HOST_DATA}/.env.observability" -p gghstats-obs -f …` (see [README](docker-compose/observability/README.md)). |
 | [`kubernetes/helm/`](kubernetes/helm/) | **Helm** chart — install from the [published Helm repo](https://hrodrig.github.io/gghstats-selfhosted) when available; sources live here. |
