@@ -26,6 +26,7 @@ Deployment manifests for **[gghstats](https://github.com/hrodrig/gghstats)** —
 - [Standalone binary](#standalone-binary)
 - [Docker single container](#docker-single-container)
 - [Docker Compose minimal](#docker-compose-minimal)
+- [Coolify](#coolify)
 - [Docker Compose Traefik HTTPS](#docker-compose-traefik-https)
 - [Observability optional](#observability-optional)
 - [Authelia SSO (advanced)](#authelia-sso-advanced-optional)
@@ -54,6 +55,7 @@ Deployment manifests for **[gghstats](https://github.com/hrodrig/gghstats)** —
 | **Linux `.deb` / `.rpm` + systemd** | [run/standalone/linux/README.md](run/standalone/linux/README.md) |
 | **Single container** (`docker run`) | [Docker single container](#docker-single-container) |
 | **Compose, one service** (quick VPS) | [Docker Compose minimal](#docker-compose-minimal) |
+| **Coolify** (PaaS; Coolify owns TLS/domain) | [Coolify](#coolify) |
 | **HTTPS + domain** (Traefik + Let’s Encrypt) | [Docker Compose Traefik HTTPS](#docker-compose-traefik-https) |
 | **Prometheus / Grafana / Loki** (after Traefik) | [Observability optional](#observability-optional) |
 | **Authelia SSO + 2FA** (advanced, after Traefik) | [Authelia SSO](#authelia-sso-advanced-optional) |
@@ -147,6 +149,25 @@ docker compose --env-file "${GGHSTATS_HOST_DATA}/.env" -f run/docker-compose/min
 ```
 
 **More:** [run/docker-compose/minimal/README.md](run/docker-compose/minimal/README.md)
+
+**[↑ Contents](#table-of-contents)**
+
+---
+
+## Coolify
+
+**Goal:** run gghstats on [Coolify](https://coolify.io) without Traefik from this repo — Coolify already provides the reverse proxy, TLS, and domain.
+
+Use the **add-only** stack (does not change [minimal](#docker-compose-minimal) or [Traefik](#docker-compose-traefik-https)):
+
+1. New resource → Git → this repository → build strategy **Docker Compose**.
+2. **Base Directory:** `/run/docker-compose/coolify` · **Docker Compose Location:** `/docker-compose.yml`.
+3. Set **`GGHSTATS_GITHUB_TOKEN`** (secret) and pin **`GGHSTATS_VERSION`** to a [published image tag](https://github.com/hrodrig/gghstats/releases).
+4. Assign a domain in Coolify (container port **8080**). SQLite persists on the named volume `gghstats-data` → `/data`.
+
+**Do not** deploy [`run/docker-compose/traefik/`](run/docker-compose/traefik/) on Coolify (double proxy).
+
+**More:** [run/docker-compose/coolify/README.md](run/docker-compose/coolify/README.md) (includes an optional Docker Image–only path without Compose).
 
 **[↑ Contents](#table-of-contents)**
 
@@ -539,6 +560,7 @@ run/
 ├── docker/                      # docker run
 ├── docker-compose/
 │   ├── minimal/
+│   ├── coolify/                 # Coolify / PaaS (named volume; no Traefik)
 │   ├── traefik/
 │   └── observability/
 └── kubernetes/
