@@ -21,7 +21,7 @@ x-logging: &default-logging
 
 services:
   gghstats:
-    image: ghcr.io/hrodrig/gghstats:${GGHSTATS_VERSION:-v1.7.3}
+    image: ghcr.io/hrodrig/gghstats:${GGHSTATS_VERSION:-v1.7.5}
     restart: unless-stopped
     environment:
       # Coolify: generates a domain routed to container port 8080 (service name → GGHSTATS).

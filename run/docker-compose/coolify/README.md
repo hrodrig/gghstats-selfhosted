@@ -25,7 +25,7 @@ Deploy **gghstats** on **[Coolify](https://coolify.io)** with the published GHCR
 | Variable | Notes |
 |----------|--------|
 | **`GGHSTATS_GITHUB_TOKEN`** | Required for real GitHub sync (mark as secret in Coolify). |
-| **`GGHSTATS_VERSION`** | Image tag on GHCR (default in Compose: `v1.7.3`). Pin a [published release](https://github.com/hrodrig/gghstats/releases). |
+| **`GGHSTATS_VERSION`** | Image tag on GHCR (default in Compose: `v1.7.5`). Pin a [published release](https://github.com/hrodrig/gghstats/releases). |
 | **`GGHSTATS_FILTER`** | Optional; default `*` (all repos visible to the token). |
 | **`GGHSTATS_PUBLIC_URL`** | Optional override; otherwise follows Coolify’s generated `SERVICE_URL_GGHSTATS_8080`. |
 | **`GGHSTATS_TRUSTED_PROXIES`** | Default `172.16.0.0/12` so rate limit / whitelist see the real client behind Coolify. |
