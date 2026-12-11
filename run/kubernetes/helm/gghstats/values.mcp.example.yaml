@@ -12,7 +12,7 @@
 # See ../../examples/mcp/README.md
 
 image:
-  tag: "v1.7.3"
+  tag: "v1.7.5"
 
 env:
   mcp: "true"
