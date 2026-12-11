@@ -7,9 +7,17 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.72] - 2026-12-11
+
 ### Added
 
 - **Coolify Compose path:** [`run/docker-compose/coolify/`](run/docker-compose/coolify/) — GHCR single service with named volume for SQLite, no `container_name`, no host `ports:` (Coolify proxy → 8080). Root README + `run/README.md` “Pick a path” entry. Does not change `minimal` / Traefik.
+
+### Changed
+
+- Default **gghstats** container image tag **`v1.7.5`** ([gghstats v1.7.5](https://github.com/hrodrig/gghstats/releases/tag/v1.7.5)): Compose, Helm, `.env.example`.
+- **Helm chart:** bump **`appVersion`** to **1.7.5**, **`version:`** to **0.1.58**.
+- **README:** sync version badge to **0.1.72**.
 
 ## [0.1.71] - 2026-12-05
 
@@ -647,7 +655,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 - **`VERSION`** file and **Version** badge for this repository (distinct from **`GGHSTATS_VERSION`** / container image tag).
 - **`data/.keep`** with gitignore rules so runtime DB files under `data/` are not committed.
 
-[Unreleased]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.71...HEAD
+[Unreleased]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.72...HEAD
+[0.1.72]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.71...v0.1.72
 [0.1.71]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.70...v0.1.71
 [0.1.70]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.69...v0.1.70
 [0.1.69]: https://github.com/hrodrig/gghstats-selfhosted/compare/v0.1.68...v0.1.69
